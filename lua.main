@@ -1,0 +1,90 @@
+-----PART 1
+local musicIds = {
+	"rbxassetid://89360536706651",
+	"rbxassetid://73059398851064",
+   "rbxassetid://85504498934349",
+   "rbxassetid://110337842245213",
+   "rbxassetid://78150406664935",
+   "rbxassetid://124222510025903",
+   "rbxassetid://98183094619002",
+}
+
+local sound = Instance.new("Sound")
+sound.Volume = 3
+sound.PlaybackSpeed = 0.2
+sound.Parent = workspace
+
+while true do
+	for i, assetId in ipairs(musicIds) do
+		sound.SoundId = assetId
+		sound.TimePosition = 0
+		
+		sound:Play()
+		
+		task.wait(9)
+		
+		sound:Stop()
+	end
+end
+
+-----PART 2
+local DECAL_ID = 382332426 
+local SKY_ID = 382332426   
+
+local Lighting = game:GetService("Lighting")
+local sky = Lighting:FindFirstChild("Sky") or Instance.new("Sky", Lighting)
+
+sky.SkyboxBk = "rbxassetid://" .. SKY_ID
+sky.SkyboxDn = "rbxassetid://" .. SKY_ID
+sky.SkyboxFt = "rbxassetid://" .. SKY_ID
+sky.SkyboxLf = "rbxassetid://" .. SKY_ID
+sky.SkyboxRt = "rbxassetid://" .. SKY_ID
+sky.SkyboxUp = "rbxassetid://" .. SKY_ID
+
+local Workspace = game:GetService("Workspace")
+
+for _, obj in pairs(Workspace:GetDescendants()) do
+ if obj:IsA("BasePart") then
+  local faces = {"Front", "Back", "Bottom", "Top", "Left", "Right"}
+  for _, face in pairs(faces) do
+   local decal = Instance.new("Decal")
+   decal.Face = Enum.NormalId[face]
+   decal.Texture = "rbxassetid://" .. DECAL_ID
+   decal.Parent = obj
+  end
+ end
+end
+
+local DECAL_TEXTURE_ID = "rbxassetid://382332426" 
+
+local function addBigFastParticles(part)
+	if part:IsA("BasePart") then
+		
+		if not part:FindFirstChild("CustomBigParticle") then
+			
+			local particle = Instance.new("ParticleEmitter")
+			particle.Name = "CustomBigParticle"
+			
+			particle.Texture = DECAL_TEXTURE_ID
+			
+			particle.Speed = NumberRange.new(40, 70)
+			particle.Rate = 15
+			particle.Lifetime = NumberRange.new(1, 2)
+			
+			particle.Size = NumberSequence.new(10, 13)
+			
+			particle.Transparency = NumberSequence.new(0) 
+			particle.VelocitySpread = 180
+			
+			particle.Parent = part
+		end
+	end
+end
+
+for _, object in ipairs(workspace:GetDescendants()) do
+	addBigFastParticles(object)
+end
+
+workspace.DescendantAdded:Connect(function(newObject)
+	addBigFastParticles(newObject)
+end)
